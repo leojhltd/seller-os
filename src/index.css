@@ -1,0 +1,120 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-bg text-text-primary font-sans antialiased;
+    font-feature-settings: "tnum", "ss01";
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a3749;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b4a5f;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-2 border border-border rounded-xl shadow-card;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:border-border-light hover:shadow-[0_8px_32px_-16px_rgba(245,158,11,0.25)];
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-amber-dark hover:bg-amber text-bg font-medium rounded-md transition-colors;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 text-text-secondary hover:text-text-primary hover:bg-bg-3 rounded-md transition-colors text-sm;
+  }
+  .btn-tab {
+    @apply px-3 py-1.5 text-sm text-text-secondary hover:text-text-primary rounded-md transition-colors;
+  }
+  .btn-tab-active {
+    @apply text-amber bg-bg-3;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded bg-bg-3 text-text-secondary border border-border;
+  }
+  .chip-scene {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-[11px] rounded font-medium uppercase tracking-wider;
+  }
+  .input {
+    @apply w-full bg-bg-3 border border-border rounded-md px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-amber/60 focus:ring-1 focus:ring-amber/30 transition-colors;
+  }
+  .mono {
+    @apply font-mono tabular-nums;
+  }
+  .section-title {
+    @apply text-sm font-semibold text-text-secondary uppercase tracking-widest;
+  }
+  /* 窄屏表格横向滚动容器 */
+  .table-scroll {
+    @apply w-full overflow-x-auto;
+  }
+}
+
+/* 页面背景网格 */
+.page-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* 趋势图表动画 */
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.chart-line {
+  stroke-dasharray: 1000;
+  animation: drawLine 1.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in-up {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+/*抽屉滑入*/
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.slide-in-right {
+  animation: slideInRight 0.3s ease-out both;
+}

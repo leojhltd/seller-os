@@ -1,0 +1,42 @@
+services:
+  sellersos:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sellersos:latest
+    container_name: sellersos
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    # 生产密钥与第三方凭证，从宿主机 .env 读取（参照 .env.example）
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 8000
+      DATA_DIR: /data
+      STATIC_DIR: /app/public
+      TZ: Asia/Shanghai
+      # 生产环境不写入演示数据（商品/广告/库存/采购等）
+      SEED_DEMO: "false"
+    volumes:
+      # SQLite 数据库与上传图片持久化，重建容器不丢数据
+      - sellersos-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:8000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  sellersos-data:

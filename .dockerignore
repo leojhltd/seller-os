@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+data
+logs
+*.log
+.DS_Store
+.trae
+.vscode
+README.md
+build.sh
+run.sh
